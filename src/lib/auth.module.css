@@ -1,0 +1,47 @@
+.page {
+  max-width: 38rem;
+  margin: clamp(2rem, 8vh, 5rem) auto;
+  padding: 0 1.25rem;
+  color: #18243a;
+  font-family: Inter, system-ui, sans-serif;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.page h1, .page h2 { line-height: 1.2; }
+.page a { color: #214ab2; text-underline-offset: 0.16em; }
+.page :focus-visible { outline: 3px solid #2959be; outline-offset: 3px; }
+
+.account {
+  margin: 2rem 0;
+  padding: 1.25rem 0;
+  border-block: 1px solid #ced4df;
+}
+
+.account h2 { margin-top: 0; }
+.actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1.25rem; }
+.form { display: grid; gap: 1rem; max-width: 25rem; }
+.form label { display: grid; gap: 0.3rem; font-weight: 600; }
+.form small { margin-top: -0.75rem; }
+.form input {
+  min-width: 0;
+  padding: 0.65rem;
+  border: 1px solid #697487;
+  border-radius: 0.35rem;
+  font: inherit;
+}
+
+.page button, .page .primary {
+  padding: 0.65rem 1.1rem;
+  background: #243e81;
+  color: white;
+  border: 1px solid transparent;
+  border-radius: 0.35rem;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.page button:disabled { opacity: 0.7; cursor: wait; }
+.error { color: #9e2526; }
