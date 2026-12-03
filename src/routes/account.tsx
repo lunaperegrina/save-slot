@@ -1,3 +1,4 @@
+import { DemoCollection } from '../components/demo-collection'
 import { createFileRoute, redirect } from '@tanstack/react-router'
 import { useEffect, useState } from 'react'
 import { authClient } from '../lib/auth-client'
@@ -60,6 +61,7 @@ function AccountPage() {
           <p className="mcp-note">O endereço precisa estar publicado em HTTPS para o Codex acessar.</p>
         </section>
       </section>
+      <DemoCollection />
     </main>
   )
 }
