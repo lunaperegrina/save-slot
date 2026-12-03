@@ -37,9 +37,9 @@ label { display: grid; gap: .45rem; color: #ced5e0; font-size: .9rem; font-weigh
 input { width: 100%; border: 1px solid #303949; border-radius: .6rem; padding: .85rem .9rem; color: #fff; background: #0a0e14; outline: none; }
 input:focus { border-color: #65e4b7; box-shadow: 0 0 0 3px rgba(101,228,183,.12); }
 .form-error { margin: 0; color: #ff9eaa; font-size: .9rem; line-height: 1.45; }
-.protected-card { margin: clamp(3rem, 12vh, 8rem) auto; }
-.protected-card > dl { margin-bottom: 2.5rem; }
-.mcp-installer { padding-top: 1.5rem; border-top: 1px solid #272e3a; }
+.protected-card { width: min(100%, 58rem); margin: clamp(3rem, 12vh, 8rem) auto; display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(2rem, 5vw, 3.5rem); align-items: start; }
+.account-summary { min-width: 0; }
+.mcp-installer { min-width: 0; padding-left: clamp(1.5rem, 4vw, 2.5rem); border-left: 1px solid #272e3a; }
 .mcp-installer h2 { margin: .5rem 0; font-size: 1.35rem; letter-spacing: -.03em; }
 .mcp-installer pre { overflow-x: auto; margin: 1.2rem 0; padding: 1rem; border: 1px solid #303949; border-radius: .6rem; color: #d5f7ea; background: #080b10; font-size: .88rem; }
 .mcp-installer ol { padding-left: 1.3rem; color: #bdc8da; line-height: 1.7; }
@@ -49,4 +49,4 @@ dl { margin-top: 2rem; }
 dl div { padding: 1rem 0; border-top: 1px solid #272e3a; }
 dt { color: #8d99aa; font-size: .8rem; text-transform: uppercase; letter-spacing: .09em; }
 dd { margin: .4rem 0 0; overflow-wrap: anywhere; }
-@media (max-width: 36rem) { .hero h1 { font-size: 3.5rem; } .auth-card { border-radius: .8rem; } }
+@media (max-width: 42rem) { .hero h1 { font-size: 3.5rem; } .auth-card { border-radius: .8rem; } .protected-card { grid-template-columns: 1fr; gap: 2rem; } .mcp-installer { padding: 1.5rem 0 0; border-top: 1px solid #272e3a; border-left: 0; } }

@@ -38,13 +38,15 @@ function AccountPage() {
         <button className="secondary" type="button" onClick={signOut}>Sair</button>
       </nav>
       <section className="protected-card">
-        <p className="eyebrow">Rota protegida</p>
-        <h1>Olá, {session.user.name}.</h1>
-        <p>Sua sessão está ativa e foi validada no servidor.</p>
-        <dl>
-          <div><dt>E-mail</dt><dd>{session.user.email}</dd></div>
-          <div><dt>ID do usuário</dt><dd><code>{session.user.id}</code></dd></div>
-        </dl>
+        <div className="account-summary">
+          <p className="eyebrow">Rota protegida</p>
+          <h1>Olá, {session.user.name}.</h1>
+          <p>Sua sessão está ativa e foi validada no servidor.</p>
+          <dl>
+            <div><dt>E-mail</dt><dd>{session.user.email}</dd></div>
+            <div><dt>ID do usuário</dt><dd><code>{session.user.id}</code></dd></div>
+          </dl>
+        </div>
         <section className="mcp-installer" aria-labelledby="mcp-title">
           <p className="eyebrow">Conectar assistente</p>
           <h2 id="mcp-title">Instale o MCP no Codex</h2>
