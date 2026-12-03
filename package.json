@@ -1,0 +1,35 @@
+{
+  "name": "saveslot-hack",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite dev --host 127.0.0.1 --port 3000 --strictPort",
+    "build": "vite build",
+    "typecheck": "wrangler types && tsc --noEmit",
+    "auth:schema": "npx --yes --cache ./.cache/npm auth@1.7.28 generate --config ./better-auth.config.ts --output ./src/lib/schema.ts --yes",
+    "db:types": "wrangler types",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "wrangler d1 migrations apply DB --local",
+    "db:migrate:local": "wrangler d1 migrations apply DB --local",
+    "db:migrate:remote": "wrangler d1 migrations apply DB --remote"
+  },
+  "dependencies": {
+    "@tanstack/react-router": "1.170.46",
+    "@tanstack/react-start": "1.169.7",
+    "better-auth": "1.7.28",
+    "drizzle-orm": "latest",
+    "react": "19.2.0",
+    "react-dom": "19.2.0"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "latest",
+    "@types/node": "22.19.1",
+    "@types/react": "19.2.2",
+    "@types/react-dom": "19.2.2",
+    "@vitejs/plugin-react": "6.0.1",
+    "drizzle-kit": "latest",
+    "typescript": "^5.9.3",
+    "vite": "8.0.14",
+    "wrangler": "latest"
+  }
+}

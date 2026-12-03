@@ -1,3 +1,11 @@
 node_modules/
 .wrangler/state/
 __pycache__/
+dist/
+.wrangler/
+.tanstack/
+.dev.vars*
+!.dev.vars.example
+.env*
+.cache/
+worker-configuration.d.ts
