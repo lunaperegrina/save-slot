@@ -1,6 +1,8 @@
 import { env } from 'cloudflare:workers'
 import { drizzleAdapter } from 'better-auth/adapters/drizzle'
 import { betterAuth } from 'better-auth/minimal'
+import { mcp } from '@better-auth/mcp'
+import { jwt } from 'better-auth/plugins'
 import { getDb } from '../../../lib/db.server'
 import * as schema from '../../../lib/schema'
 
@@ -34,18 +36,20 @@ function getAuthEnvironment() {
   return {
     baseURL: url.origin,
     secret,
+    isLocal: isLoopback,
     trustedOrigins: Array.from(new Set([url.origin, ...configuredOrigins])),
   }
 }
 
 export function makeAuth() {
-  const { baseURL, secret, trustedOrigins } = getAuthEnvironment()
+  const { baseURL, secret, trustedOrigins, isLocal } = getAuthEnvironment()
 
   return betterAuth({
     appName: 'SaveSlot',
     baseURL,
     secret,
     trustedOrigins,
+    disabledPaths: ['/token'],
     database: drizzleAdapter(getDb(), {
       provider: 'sqlite',
       schema,
@@ -54,6 +58,17 @@ export function makeAuth() {
     emailAndPassword: {
       enabled: true,
       autoSignIn: true,
+      disableSignUp: !isLocal,
     },
+    plugins: [
+      jwt({ disableSettingJwtHeader: true }),
+      mcp({
+        loginPage: '/sign-in',
+        consentPage: '/consent',
+        resource: `${baseURL}/mcp`,
+        scopes: ['openid', 'profile', 'offline_access', 'mcp:read'],
+        refreshTokenReuseInterval: 0,
+      }),
+    ],
   })
 }

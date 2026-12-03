@@ -6,9 +6,8 @@
   "compatibility_flags": ["nodejs_compat"],
   "d1_databases": [{
     "binding": "DB",
-    "database_name": "saveslot-hack-local",
-    // Local placeholder. Replace only when provisioning a real D1 database.
-    "database_id": "00000000-0000-0000-0000-000000000000",
+    "database_name": "saveslot-hack",
+    "database_id": "051f6be4-3eca-4a93-9cd9-65495dffac61",
     "migrations_dir": "drizzle"
   }]
 }

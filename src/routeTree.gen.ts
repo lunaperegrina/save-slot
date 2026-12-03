@@ -11,9 +11,12 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AccountRouteImport } from './routes/account'
+import { Route as ConsentRouteImport } from './routes/consent'
+import { Route as McpRouteImport } from './routes/mcp'
 import { Route as SignInRouteImport } from './routes/sign-in'
 import { Route as ApiHealthRouteImport } from './routes/api/health'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
+import { Route as ApiOauthConsentInfoRouteImport } from './routes/api/oauth/consent-info'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -23,6 +26,16 @@ const IndexRoute = IndexRouteImport.update({
 const AccountRoute = AccountRouteImport.update({
   id: '/account',
   path: '/account',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConsentRoute = ConsentRouteImport.update({
+  id: '/consent',
+  path: '/consent',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const McpRoute = McpRouteImport.update({
+  id: '/mcp',
+  path: '/mcp',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SignInRoute = SignInRouteImport.update({
@@ -40,43 +53,85 @@ const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
   path: '/api/auth/$',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiOauthConsentInfoRoute = ApiOauthConsentInfoRouteImport.update({
+  id: '/api/oauth/consent-info',
+  path: '/api/oauth/consent-info',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/account': typeof AccountRoute
+  '/consent': typeof ConsentRoute
+  '/mcp': typeof McpRoute
   '/sign-in': typeof SignInRoute
   '/api/health': typeof ApiHealthRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/api/oauth/consent-info': typeof ApiOauthConsentInfoRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/account': typeof AccountRoute
+  '/consent': typeof ConsentRoute
+  '/mcp': typeof McpRoute
   '/sign-in': typeof SignInRoute
   '/api/health': typeof ApiHealthRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/api/oauth/consent-info': typeof ApiOauthConsentInfoRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/account': typeof AccountRoute
+  '/consent': typeof ConsentRoute
+  '/mcp': typeof McpRoute
   '/sign-in': typeof SignInRoute
   '/api/health': typeof ApiHealthRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
+  '/api/oauth/consent-info': typeof ApiOauthConsentInfoRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/account' | '/sign-in' | '/api/health' | '/api/auth/$'
+  fullPaths:
+    | '/'
+    | '/account'
+    | '/consent'
+    | '/mcp'
+    | '/sign-in'
+    | '/api/health'
+    | '/api/auth/$'
+    | '/api/oauth/consent-info'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/account' | '/sign-in' | '/api/health' | '/api/auth/$'
-  id: '__root__' | '/' | '/account' | '/sign-in' | '/api/health' | '/api/auth/$'
+  to:
+    | '/'
+    | '/account'
+    | '/consent'
+    | '/mcp'
+    | '/sign-in'
+    | '/api/health'
+    | '/api/auth/$'
+    | '/api/oauth/consent-info'
+  id:
+    | '__root__'
+    | '/'
+    | '/account'
+    | '/consent'
+    | '/mcp'
+    | '/sign-in'
+    | '/api/health'
+    | '/api/auth/$'
+    | '/api/oauth/consent-info'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AccountRoute: typeof AccountRoute
+  ConsentRoute: typeof ConsentRoute
+  McpRoute: typeof McpRoute
   SignInRoute: typeof SignInRoute
   ApiHealthRoute: typeof ApiHealthRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
+  ApiOauthConsentInfoRoute: typeof ApiOauthConsentInfoRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -93,6 +148,20 @@ declare module '@tanstack/react-router' {
       path: '/account'
       fullPath: '/account'
       preLoaderRoute: typeof AccountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/consent': {
+      id: '/consent'
+      path: '/consent'
+      fullPath: '/consent'
+      preLoaderRoute: typeof ConsentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mcp': {
+      id: '/mcp'
+      path: '/mcp'
+      fullPath: '/mcp'
+      preLoaderRoute: typeof McpRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sign-in': {
@@ -116,15 +185,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAuthSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/oauth/consent-info': {
+      id: '/api/oauth/consent-info'
+      path: '/api/oauth/consent-info'
+      fullPath: '/api/oauth/consent-info'
+      preLoaderRoute: typeof ApiOauthConsentInfoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AccountRoute: AccountRoute,
+  ConsentRoute: ConsentRoute,
+  McpRoute: McpRoute,
   SignInRoute: SignInRoute,
   ApiHealthRoute: ApiHealthRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
+  ApiOauthConsentInfoRoute: ApiOauthConsentInfoRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

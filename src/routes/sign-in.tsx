@@ -1,13 +1,18 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import { authClient } from '../lib/auth-client'
 
 export const Route = createFileRoute('/sign-in')({ component: SignInPage })
 
 function SignInPage() {
+  const [canSignUp, setCanSignUp] = useState(false)
   const [mode, setMode] = useState<'login' | 'register'>('login')
   const [error, setError] = useState('')
   const [pending, setPending] = useState(false)
+
+  useEffect(() => {
+    setCanSignUp(['127.0.0.1', 'localhost', '[::1]'].includes(window.location.hostname))
+  }, [])
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -30,7 +35,8 @@ function SignInPage() {
       return
     }
 
-    window.location.assign('/account')
+    const search = new URLSearchParams(window.location.search)
+    if (!search.has('sig') && !search.has('ba_param')) window.location.assign('/account')
   }
 
   return (
@@ -47,7 +53,7 @@ function SignInPage() {
 
         <div className="tabs" role="tablist" aria-label="Acesso">
           <button className={mode === 'login' ? 'active' : ''} onClick={() => setMode('login')} type="button">Entrar</button>
-          <button className={mode === 'register' ? 'active' : ''} onClick={() => setMode('register')} type="button">Cadastrar</button>
+          {canSignUp && <button className={mode === 'register' ? 'active' : ''} onClick={() => setMode('register')} type="button">Cadastrar</button>}
         </div>
 
         <form onSubmit={submit}>

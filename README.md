@@ -73,8 +73,8 @@ The application is planned to run on Cloudflare Workers with D1 and Drizzle. Whe
 
 For table descriptions, idempotency rules, and the price-monitoring contract, see [`apps/api/README.md`](apps/api/README.md). The [product notes](docs/primeiro-prototipo/DOCS/PRODUCT.md) and [MVP plan](docs/primeiro-prototipo/DOCS/MVP.md) explain the intended end-to-end experience.
 Base do MVP em TanStack Start, Cloudflare Workers, D1, Drizzle e Better Auth.
-Esta entrega implementa cadastro e login por e-mail/senha, sessão persistente,
-logout e uma rota protegida validada no servidor.
+Inclui login por e-mail/senha, OAuth 2.1 para MCP, endpoint Streamable HTTP de
+leitura da coleção e isolamento dos registros pelo usuário autenticado.
 
 ## Requisitos
 
@@ -106,7 +106,7 @@ npm run dev
 
 A aplicação fica em [http://127.0.0.1:3000](http://127.0.0.1:3000).
 
-## Roteiro de teste da autenticação
+## Login local
 
 1. Abra `/sign-in`, selecione **Cadastrar** e crie uma conta.
 2. Confirme o redirecionamento para `/account`.
@@ -146,7 +146,27 @@ npm run typecheck
 npm run build
 ```
 
-## D1 remoto e deploy futuro
+## Deploy automático na Cloudflare
+
+O workflow `.github/workflows/deploy-cloudflare.yml` valida o build em pull
+requests para `main`. Depois de cada push em `main`, aplica as migrações do D1
+remoto e publica o Worker.
+
+Nas configurações do repositório, adicione os secrets `CLOUDFLARE_API_TOKEN` e
+`CLOUDFLARE_ACCOUNT_ID`. O token precisa de acesso para editar Workers e
+gerenciar D1. O `database_id` da base remota fica em `wrangler.jsonc`.
+
+Cadastre também `BETTER_AUTH_SECRET` como secret do Worker na Cloudflare antes
+do primeiro deploy:
+
+```bash
+npx wrangler secret put BETTER_AUTH_SECRET
+```
+
+Configure `BETTER_AUTH_URL` com a URL HTTPS final e, caso necessário,
+`BETTER_AUTH_TRUSTED_ORIGINS` com uma lista de origens separadas por vírgula.
+
+## D1 remoto e deploy manual
 
 Crie a base e copie o `database_id` retornado para `wrangler.jsonc`:
 
@@ -163,7 +183,7 @@ npx wrangler secret put BETTER_AUTH_SECRET
 
 Configure `BETTER_AUTH_URL` com a URL HTTPS final e, caso necessário,
 `BETTER_AUTH_TRUSTED_ORIGINS` com uma lista de origens separadas por vírgula.
-Depois aplique as migrações e publique:
+Para publicar manualmente, aplique as migrações e publique:
 
 ```bash
 npm run db:migrate:remote
@@ -185,7 +205,28 @@ src/routes/sign-in.tsx   # cadastro e login
 src/routes/account.tsx   # exemplo protegido
 ```
 
-OAuth, verificação de e-mail e recuperação de senha não fazem parte desta
-primeira entrega.
+## MCP remoto
+
+O endpoint `/mcp` aceita apenas `POST`, rejeita o protocolo MCP legado e exige
+um token OAuth válido para o recurso `BETTER_AUTH_URL/mcp` e o escopo
+`mcp:read`. O cliente OAuth não usa os cookies da sessão web. A tela `/consent`
+valida a solicitação assinada antes de mostrar o cliente, o destino de retorno e
+os escopos.
+
+O piloto deve usar cliente OAuth pré-registrado, conforme a proposta de
+integração. Configure `BETTER_AUTH_URL` como a origem HTTPS final, aplique as
+migrações e registre o cliente autorizado com callback exibido pelo ChatGPT,
+PKCE S256 obrigatório, recurso `BETTER_AUTH_URL/mcp` e escopos
+`openid profile offline_access mcp:read`. O DCR público fica desativado. Não
+habilite escrita antes de validar audiência, escopos e isolamento entre contas.
+
+`list_collection` consulta apenas linhas cujo `user_id` corresponde ao `sub` do
+token validado. Uma coleção vazia retorna `[]`. O schema contém a tabela para
+preparar a leitura; ferramentas de escrita pessoal pertencem à próxima etapa.
+
+O transporte de metadados de cliente CIMD não foi habilitado no Worker: o
+transporte Node padrão não oferece a proteção de SSRF e fixação de endereço IP
+exigida para runtimes Worker. A escolha de cliente pré-registrado evita essa
+busca externa no piloto.
 
 [Documentação histórica do protótipo](docs/README.md)
