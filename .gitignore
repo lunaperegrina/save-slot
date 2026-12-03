@@ -1,4 +1,6 @@
 node_modules/
+.wrangler/state/
+__pycache__/
 dist/
 .wrangler/
 .tanstack/
