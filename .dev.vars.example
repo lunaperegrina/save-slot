@@ -1,0 +1,3 @@
+# Para a demo local. Gere um segredo próprio com: openssl rand -hex 32
+BETTER_AUTH_SECRET=replace-with-a-random-secret-at-least-32-characters
+BETTER_AUTH_URL=http://127.0.0.1:3000
